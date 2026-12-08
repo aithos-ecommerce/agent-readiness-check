@@ -13,6 +13,27 @@ It reads the store's public pages the way an agent would and checks 25 signals i
 - **Access** (20): the homepage answers, AI user agents (GPTBot, ChatGPT-User, ClaudeBot, Claude-User,
   Perplexity-User) get the pages, and robots.txt lets AI crawlers in.
 
+## Independent, open, verifiable
+
+Agent Commerce Ratings aims to be a neutral yardstick for agentic commerce: one public grid, applied the same way
+to every store on every platform, so merchants, platform teams and spec authors can see where things stand and
+what to fix. That claim is meant to be checked, not believed:
+
+- **Not run by a platform or a protocol author.** Agent Commerce Ratings is not run by any of the commerce
+  platforms it rates or by the authors of the protocols it measures. It is published by Aithos (Innoestate
+  Holdings), which also sells services and badge apps to online merchants: that is why everything below is public.
+- **One public grid.** The checks, their points and the grade thresholds are data in
+  [`methodology/v2.json`](https://github.com/aithos-ecommerce/acr-scanner/blob/main/src/acr_scanner/methodology/v2.json),
+  versioned and under CC BY 4.0. The same grid scores every store, whatever its platform.
+- **Nothing else enters the score.** The score is a pure function of the public evidence and the grid. This
+  Action keeps the evidence (`report` output); anyone can rerun the open-source engine and get the same result.
+- **Open to challenge.** A check you think is wrong can be
+  [disputed in public](https://github.com/aithos-ecommerce/acr-scanner/issues/new?template=score-dispute.yml).
+- **One tool among others.** Other scanners exist, some run by platforms or vendors; the engine's README
+  [lists them](https://github.com/aithos-ecommerce/acr-scanner#other-tools).
+
+## When to use it
+
 Use it to catch a regression before it ships: a theme update that drops the Product JSON-LD, a robots.txt that
 starts blocking AI agents, an `llms.txt` that disappears.
 

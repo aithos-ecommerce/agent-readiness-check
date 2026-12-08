@@ -43,8 +43,15 @@ def main():
     lines += [
         "",
         "How each check is measured and how to pass it: "
-        "[agentcommerceratings.com/methodology](https://agentcommerceratings.com/methodology/). "
-        "Engine: [acr-scanner](https://github.com/aithos-ecommerce/acr-scanner).",
+        "[agentcommerceratings.com/methodology](https://agentcommerceratings.com/methodology/).",
+        "",
+        "---",
+        "",
+        f"Scored with the public grid of [Agent Commerce Ratings](https://agentcommerceratings.com/) "
+        f"(methodology {s.get('methodology_version')}), the same for every store and every platform. "
+        f"Nothing but the evidence and the grid enters the score: reproduce it with "
+        f"`pip install acr-scanner && acr-scan {domain} --json`, or "
+        "[dispute a check](https://github.com/aithos-ecommerce/acr-scanner/issues/new?template=score-dispute.yml).",
     ]
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     text = "\n".join(lines) + "\n"
