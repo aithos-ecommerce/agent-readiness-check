@@ -1,0 +1,73 @@
+name: Agent Commerce Readiness Check
+description: Score a store's readiness for AI shopping agents (UCP, MCP, A2A, llms.txt, product data) with the open Agent Commerce Ratings engine.
+author: Aithos
+branding:
+  icon: shopping-cart
+  color: blue
+inputs:
+  domain:
+    description: Domain or URL of the store to check, for example example-store.com or staging.example-store.com:8443.
+    required: true
+  min-score:
+    description: Fail the step when the score is below this value (0-100). 0 never fails.
+    required: false
+    default: "0"
+  min-grade:
+    description: Fail the step when the grade is below this one (A, B, C, D or E). Empty never fails.
+    required: false
+    default: ""
+  product-url:
+    description: A product page to read, when the scanner cannot find one on its own.
+    required: false
+    default: ""
+  fail-on-incomplete:
+    description: Fail the step when some checks could not be measured (timeouts, rate limits). Otherwise they are reported as warnings.
+    required: false
+    default: "false"
+  scanner-version:
+    description: acr-scanner version to install from PyPI. Empty installs the latest.
+    required: false
+    default: ""
+outputs:
+  score:
+    description: Score out of 100.
+    value: ${{ steps.report.outputs.score }}
+  grade:
+    description: Grade, A to E.
+    value: ${{ steps.report.outputs.grade }}
+  complete:
+    description: "true when every check could be measured."
+    value: ${{ steps.report.outputs.complete }}
+  report:
+    description: Path of the JSON report (evidence and score).
+    value: ${{ steps.report.outputs.report }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install acr-scanner
+      shell: bash
+      env:
+        ACR_VERSION: ${{ inputs.scanner-version }}
+      run: |
+        if [ -n "$ACR_VERSION" ]; then pip install --quiet "acr-scanner==$ACR_VERSION"; else pip install --quiet acr-scanner; fi
+    - name: Scan
+      shell: bash
+      env:
+        ACR_DOMAIN: ${{ inputs.domain }}
+        ACR_PRODUCT: ${{ inputs.product-url }}
+      run: |
+        args=(scan "$ACR_DOMAIN" --json)
+        if [ -n "$ACR_PRODUCT" ]; then args+=(--product "$ACR_PRODUCT"); fi
+        acr-scan "${args[@]}" > "$RUNNER_TEMP/acr-report.json"
+    - name: Report
+      id: report
+      shell: bash
+      env:
+        ACR_REPORT: ${{ runner.temp }}/acr-report.json
+        ACR_MIN_SCORE: ${{ inputs.min-score }}
+        ACR_MIN_GRADE: ${{ inputs.min-grade }}
+        ACR_FAIL_ON_INCOMPLETE: ${{ inputs.fail-on-incomplete }}
+      run: python "$GITHUB_ACTION_PATH/report.py"
