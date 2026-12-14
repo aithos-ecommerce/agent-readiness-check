@@ -1,5 +1,5 @@
 name: Agent Commerce Readiness Check
-description: Score a store's readiness for AI shopping agents (UCP, MCP, A2A, llms.txt, product data) with the open Agent Commerce Ratings engine.
+description: Score a store's readiness for AI shopping agents (UCP, MCP, A2A, product data) with the independent, open ACR grid.
 author: Aithos
 branding:
   icon: shopping-cart
